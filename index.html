@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>심플 아날로그 시계</title>
+    <style>
+        /* CSS: 디자인 설정 */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #2c3e50;
+            font-family: sans-serif;
+        }
+
+        .clock {
+            width: 300px;
+            height: 300px;
+            background-color: #ecf0f1;
+            border: 10px solid #bdc3c7;
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* 시계 중심점 */
+        .clock::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background-color: #333;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 10;
+        }
+
+        .hand {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: bottom;
+            border-radius: 5px;
+            transition: transform 0.05s cubic-bezier(0.1, 2.7, 0.58, 1);
+        }
+
+        .hour {
+            width: 6px;
+            height: 70px;
+            background-color: #333;
+            margin-left: -3px;
+        }
+
+        .minute {
+            width: 4px;
+            height: 110px;
+            background-color: #666;
+            margin-left: -2px;
+        }
+
+        .second {
+            width: 2px;
+            height: 130px;
+            background-color: #e74c3c;
+            margin-left: -1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="clock">
+        <div class="hand hour" id="hour-hand"></div>
+        <div class="hand minute" id="min-hand"></div>
+        <div class="hand second" id="sec-hand"></div>
+    </div>
+
+    <script>
+        /* JavaScript: 시간 계산 및 바늘 회전 */
+        function setClock() {
+            const now = new Date();
+
+            const seconds = now.getSeconds();
+            const secDegrees = ((seconds / 60) * 360);
+            document.getElementById('sec-hand').style.transform = `rotate(${secDegrees}deg)`;
+
+            const minutes = now.getMinutes();
+            const minDegrees = ((minutes / 60) * 360) + ((seconds / 60) * 6);
+            document.getElementById('min-hand').style.transform = `rotate(${minDegrees}deg)`;
+
+            const hours = now.getHours();
+            const hourDegrees = ((hours / 12) * 360) + ((minutes / 60) * 30);
+            document.getElementById('hour-hand').style.transform = `rotate(${hourDegrees}deg)`;
+        }
+
+        // 1초마다 업데이트
+        setInterval(setClock, 1000);
+        setClock(); // 페이지 로드 시 즉시 실행
+    </script>
+</body>
+</html>
